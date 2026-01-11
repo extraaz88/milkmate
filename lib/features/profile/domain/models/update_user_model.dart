@@ -1,0 +1,76 @@
+class UpdateUserModel {
+  String? name;
+  String? fName;
+  String? lName;
+  String? email;
+  String? phone;
+  String? otp;
+  String? buttonType;
+  String? sessionInfo;
+  String? verificationOn;
+  String? verificationMedium;
+
+  UpdateUserModel({
+    this.name, 
+    this.fName, 
+    this.lName, 
+    this.email, 
+    this.phone, 
+    this.otp, 
+    this.buttonType, 
+    this.sessionInfo, 
+    this.verificationOn, 
+    this.verificationMedium
+  });
+
+  UpdateUserModel.fromJson(Map<String, dynamic> json) {
+    name = json['name'];
+    fName = json['f_name'];
+    lName = json['l_name'];
+    email = json['email'];
+    phone = json['phone'];
+    otp = json['otp'];
+    buttonType = json['button_type'];
+    sessionInfo = json['session_info'];
+    verificationOn = json['verification_on'];
+    verificationMedium = json['verification_medium'];
+  }
+
+  Map<String, String> toJson() {
+    final Map<String, String> data = <String, String>{};
+    
+    // Send both f_name/l_name AND name for backward compatibility
+    if (fName != null && lName != null) {
+      data['f_name'] = fName ?? '';
+      data['l_name'] = lName ?? '';
+      data['name'] = '${fName ?? ''} ${lName ?? ''}';
+    } else if (name != null) {
+      // If only name is provided, split it
+      List<String> nameParts = name!.trim().split(' ');
+      if (nameParts.length > 1) {
+        data['f_name'] = nameParts.first;
+        data['l_name'] = nameParts.sublist(1).join(' ');
+      } else {
+        data['f_name'] = name ?? '';
+        data['l_name'] = '';
+      }
+      data['name'] = name ?? '';
+    }
+    
+    data['email'] = email ?? '';
+    data['phone'] = phone ?? '';
+    data['otp'] = otp ?? '';
+    data['button_type'] = buttonType ?? '';
+    
+    if (sessionInfo != null) {
+      data['session_info'] = sessionInfo ?? '';
+    }
+    if (verificationOn != null) {
+      data['verification_on'] = verificationOn ?? '';
+    }
+    if (verificationMedium != null) {
+      data['verification_medium'] = verificationMedium ?? '';
+    }
+    return data;
+  }
+}
